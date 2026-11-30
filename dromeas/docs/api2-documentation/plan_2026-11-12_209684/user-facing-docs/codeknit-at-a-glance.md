@@ -54,12 +54,21 @@ To get up and running:
 3. Explore the dashboard to see your snippet collection take shape
 4. Organize snippets with tags and categories as your library grows
 
+Figure: Getting started with CodeKnit
+
+```mermaid
+graph LR
+    A["Open CodeKnit<br/>in your browser"] --> B["Create and save<br/>your first snippet"]
+    B --> C["Explore your<br/>dashboard"]
+    C --> D["Organize with<br/>tags and categories"]
+```
+
 Your snippets are saved on your device automatically, so they're always there when you come back.
 
 ---
 
 **Next steps**:
 
-- Getting Started: CodeKnit Quick Start Guide, Set up CodeKnit and create your first snippet
-- [Features: Snippet Dashboard and Statistics](doc:a057a523-3c24-4a31-b48d-251a36b47e36), Understand how the dashboard shows your snippet library at a glance
-- [Getting Started: CodeKnit Product Overview and Key Features](doc:974baa76-075c-4aa7-9deb-832a766575f7), Explore all the core features in detail
+- [Getting Started: CodeKnit Quick Start Guide](doc:41505f41-83d3-4d30-a339-3621e671d025) to set up CodeKnit and create your first snippet
+- [Features: Snippet Dashboard and Statistics](doc:a057a523-3c24-4a31-b48d-251a36b47e36) to understand how the dashboard shows your snippet library at a glance
+- [Getting Started: CodeKnit Product Overview and Key Features](doc:974baa76-075c-4aa7-9deb-832a766575f7) to explore all the core features in detail

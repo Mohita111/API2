@@ -28,26 +28,31 @@ graph LR
 ```
 
 1. Install Node.js and npm if you don't already have them, using nvm.
-2. Open a terminal and clone the repository to your computer:
+
+   ```sh
    ```
+
+
+   ```sh
    ```
-3. Move into the project folder:
-   ```
-   ```
-4. Install the dependencies:
-   ```
+
+4. Install the dependencies.
+
+   ```sh
    npm i
    ```
-5. Start the development server:
-   ```
+
+5. Start the development server.
+
+   ```sh
    npm run dev
    ```
 
-The app starts and is available in your browser. No additional account setup or configuration is required.
+The terminal displays the local address where the app is running, typically starting with `http://localhost:`. Open that address in your browser to use CodeKnit.
 
 ## Use the lovable editor
 
-CodeKnit was built with Lovable, an online editor that lets you keep building without writing code by hand.
+CodeKnit was built with Lovable, an online editor that lets you keep building without writing code by hand. If you prefer not to set up the app locally, you can open your project directly in the Lovable editor and start building right away.
 
 - **Describe what you want**, type what you'd like to change or add, and Lovable handles it.
 - **Stay in sync**, connect the project to GitHub, and every change made in Lovable is committed to your repository automatically.

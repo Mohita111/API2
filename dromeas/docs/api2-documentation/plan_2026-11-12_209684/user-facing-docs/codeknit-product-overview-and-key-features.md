@@ -34,10 +34,10 @@ Back up your snippets or share them with teammates by exporting your entire coll
 
 ## Why CodeKnit helps you work faster
 
-- **Less searching**: Find the code you need in seconds instead of digging through old projects
-- **Consistent formatting**: Syntax highlighting across all languages keeps code readable
-- **Simple setup**: A lightweight, browser-based interface keeps day-to-day use easy
-- **Organized your way**: Manage your snippet library with categories, tags, and favorites that match how you work
+- **Less searching**: Find the code you need in seconds instead of digging through old projects.
+- **Consistent formatting**: Syntax highlighting across all languages keeps code readable.
+- **Simple setup**: A lightweight, browser-based interface keeps day-to-day use easy.
+- **Organized your way**: Manage your snippet library with categories, tags, and favorites that match how you work.
 
 
 Ready to start? Check out the [installation and setup guide](doc:858983f4-eaa5-424d-8ce9-87f443d33249) to get CodeKnit running in your browser, or jump into the [quick start guide](doc:41505f41-83d3-4d30-a339-3621e671d025) to create your first snippet.

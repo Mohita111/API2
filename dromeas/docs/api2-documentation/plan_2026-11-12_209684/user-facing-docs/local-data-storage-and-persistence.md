@@ -1,6 +1,6 @@
 # Local data storage and persistence
 
-CodeKnit stores all your snippets directly in your browser using a technology called localStorage. This means your code snippets, favorites, tags, and all other data live entirely on your device. There's no backend server and no data is sent to external servers.
+CodeKnit stores all your snippets directly in your browser using a technology called local storage. This means your code snippets, favorites, tags, and all other data live entirely on your device. There's no backend server, and no data is sent to external servers. The workspace panel in the sidebar confirms this with the label **Saved on this device**.
 
 ## How your data stays on your device
 
@@ -36,7 +36,7 @@ CodeKnit also remembers your **layout preference**—whether you prefer grid or 
 
 ## Exporting your library
 
-You can download a complete backup of your snippet library as a JSON file at any time. Navigate to the Settings panel and select **Export**. This creates a file called `codeknit-snippets.json` that contains all your snippets in a standard, portable format.
+You can download a complete backup of your snippet library as a JSON file at any time. Open the Settings panel and select **Export**. This creates a file called `codeknit-snippets.json` that contains all your snippets in a standard, portable format.
 
 Exporting is useful if you want to:
 
@@ -44,6 +44,8 @@ Exporting is useful if you want to:
 - Share your library with someone else
 - Move your snippets to a different browser or device
 - Keep a version history of your library
+
+Exporting is non-destructive. Your library stays exactly as it is; the export only downloads a copy.
 
 ## Importing snippets
 
@@ -61,7 +63,7 @@ If the import fails, CodeKnit shows an error message explaining what went wrong�
 
 The Settings panel includes a **Reset to sample data** option. This permanently replaces all your snippets with CodeKnit's built-in examples. Use this only if you want to start fresh or restore the default snippets. You'll be asked to confirm before the reset happens—select **Reset**, then **Confirm reset** to proceed.
 
-![!WARNING]
+> ![!WARNING]
 > Resetting your library deletes all your snippets. Export a backup first if you want to keep them.
 
 Figure: Settings backup and maintenance options
@@ -80,10 +82,10 @@ graph LR
 
 Since CodeKnit relies on your browser's local storage, your data is tied to that specific browser and device. This means:
 
-- **Different browsers don't share data**, snippets saved in Chrome won't appear in Firefox or Safari
-- **Clearing browser data removes snippets**, if you clear your browser's cache or site data, your CodeKnit library may be deleted
-- **Storage is limited**, browsers typically allow several megabytes of local storage per site, which is enough for thousands of snippets
-- **No automatic sync**, your snippets don't sync across your devices; export from one device and import on another to move them
+- **Different browsers don't share data**. Snippets saved in Chrome won't appear in Firefox or Safari.
+- **Clearing browser data removes snippets**. If you clear your browser's cache or site data, your CodeKnit library may be deleted.
+- **Storage is limited**. Browsers typically allow several megabytes of local storage per site, which is enough for thousands of snippets.
+- **No automatic sync**. Your snippets don't sync across your devices; export from one device and import on another to move them.
 
 ## Privacy and security
 
@@ -94,3 +96,5 @@ Because your snippets never leave your device, CodeKnit doesn't see, store, or t
 - [How to Recover from Data Loss or Corruption](doc:4a3c910a-0834-42a3-aa5b-c99243c02ea1)
 - [Settings, Import, and Export Features](doc:93828d7d-aee1-4332-b449-4a96a92ccff0)
 - [Troubleshooting Snippet Import Failures](doc:d77b5573-f9ec-4856-9376-643a1ef65ada)
+- [Snippet Duplication and Copy Management](doc:3e77129c-351e-4a41-84ca-be2cf914bf88)
+- [Archiving and Pinning Snippets](doc:272030ad-733c-4c3e-9dfc-a6a94154f17a)

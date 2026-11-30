@@ -49,7 +49,7 @@ The **code** is the actual text you want to save and reuse. This is the core con
 The **language** identifies what programming language your code is written in. CodeKnit supports JavaScript, Python, SQL, and Markdown.
 
 - Every snippet has a language you choose when creating or editing
-- Determines how your code is syntax-highlighted (colors and formatting)
+- Determines how your code is syntax-highlighted with colors and formatting
 - Used to filter snippets—you can view only JavaScript snippets, for example
 - Choose the language that best matches your code
 
@@ -65,7 +65,7 @@ Supported languages:
 The **category** is a folder-like label that groups related snippets together. Use categories to organize snippets by their purpose or project.
 
 - Required for every snippet
-- CodeKnit provides several default categories, including "Utilities," to get you started
+- CodeKnit includes built-in categories such as **Utilities** to get you started
 - You can create custom categories as needed—choose **+ Custom category…** when editing
 - Filter by category in the sidebar to find snippets quickly
 
@@ -76,7 +76,7 @@ The **category** is a folder-like label that groups related snippets together. U
 - Optional—snippets work fine without tags
 - Each tag is prefixed with `#` when you view them (for example, `#async` or `#database`)
 - Use tags for specific features or patterns—"regex", "validation", "performance"
-- Filter by tag using the tag dropdown in the search bar
+- Filter by tag using the tag dropdown in the filter bar
 
 ## Activity and tracking properties
 
@@ -84,9 +84,9 @@ The **category** is a folder-like label that groups related snippets together. U
 
 The **copy count** shows how many times you've copied the code from a snippet to your clipboard. This tells you which snippets you actually use.
 
-- Starts at zero when you create a snippet
-- Increments each time you use the **Copy** button
-- Visible in the snippet detail view as "Copied X times"
+- Starts at zero and appears as **Copied 0 times** until you've copied a snippet
+- CodeKnit updates the count when you copy code from the snippet details
+- Visible in the snippet detail view, with wording such as **Copied 1 time** or **Copied 3 times**
 - Useful for identifying your most-used snippets or finding ones you've forgotten about
 
 ### Favorite status
@@ -104,14 +104,14 @@ CodeKnit automatically tracks when you created a snippet and when you last edite
 
 - **Created at** is set once when you first save the snippet—it never changes
 - **Updated at** changes every time you edit a snippet
-- Both are displayed as dates (for example, "Jan 15, 2025")
+- Both are displayed as dates, for example **Jan 15, 2025**
 - Used to sort snippets by **Recently Added** or **Oldest First**
 
 ### Last copied at
 
 CodeKnit records the date you most recently copied a snippet's code.
 
-- Set automatically when you use the **Copy** button
+- Set automatically when you copy code from the snippet details
 - Visible in the snippet detail view as part of the metadata summary
 - Helps you see which snippets you've actually reached for recently
 
@@ -161,7 +161,7 @@ Your snippet properties create multiple ways to find what you need:
 5. **Sort by date or name**, order by **Recently Added**, **Oldest First**, or **A–Z**
 6. **Mark favorites**, star your most important snippets for quick access
 
-When you combine these properties—for example, filtering to "JavaScript" language, "Utilities" category, and the "async" tag—CodeKnit shows only the snippets that match all your criteria.
+When you combine these properties—for example, filtering to the **JavaScript** language, **Utilities** category, and the `async` tag—CodeKnit shows only the snippets that match all your criteria.
 
 ## Managing and updating properties
 

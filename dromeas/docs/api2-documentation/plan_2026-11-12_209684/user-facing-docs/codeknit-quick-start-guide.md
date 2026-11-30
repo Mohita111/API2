@@ -33,9 +33,9 @@ Figure: CodeKnit workspace layout
 
 ```mermaid
 graph TB
-    A["CodeKnit App"] --> B["Header<br/>Search & Tools"]
-    A --> C["Main Area<br/>Snippet List or Editor"]
-    A --> D["Sidebar<br/>Navigation & Filters"]
+    A["CodeKnit App"] --> B["Header Search & Tools"]
+    A --> C["Main Area Snippet List or Editor"]
+    A --> D["Sidebar Navigation & Filters"]
     B --> B1["Search bar"]
     B --> B2["Create Snippet button"]
     D --> D1["All Snippets"]
@@ -93,8 +93,7 @@ As you create more snippets, keep them organized by:
 - Writing brief descriptions explaining the purpose and how to use the snippet
 - Marking your most-used snippets as favorites for quick access
 
-> [!TIP]
-> Start with 3–5 snippets of code you use regularly. Once you're comfortable with the basics, you can build a larger library organized by project or language.
+Start with 3–5 snippets of code you use regularly. Once you're comfortable with the basics, you can build a larger library organized by project or language.
 
 ## Backing up your snippets
 

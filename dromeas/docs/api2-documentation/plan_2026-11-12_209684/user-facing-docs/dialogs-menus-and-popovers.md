@@ -4,7 +4,7 @@ CodeKnit uses a set of pop-up panels to help you confirm actions, pick options, 
 
 ## Who this is for
 
-This page is for anyone using CodeKnit for the first time, and for anyone who wants to understand why some panels close when they click outside them and others don't. You don't need any technical background to follow along.
+This page is for anyone using CodeKnit for the first time, and for anyone who wants to understand why some panels close when they select outside them and others don't. You don't need any technical background to follow along.
 
 ## The overlay types at a glance
 
@@ -15,7 +15,7 @@ CodeKnit shows overlays in several forms. Each one has a specific job:
 - **Dropdown menus** open from a button and list a set of actions or options.
 - **Context menus** open when you right-click an area and offer actions for that item.
 - **Popovers** show a small panel of extra content or controls anchored to a button or field.
-- **Hover cards** show a short preview when you rest your pointer on an element. You don't need to click.
+- **Hover cards** show a short preview when you rest your pointer on an element. You don't need to choose anything.
 - **Selects** let you choose one value from a list, such as a language or category.
 
 Figure: Overlay types and what they do
@@ -42,7 +42,7 @@ A confirmation dialog appears in the middle of the screen and covers the rest of
 - Press **Esc** on your keyboard.
 - Select the dimmed area behind the dialog.
 
-Focus stays inside the dialog while it's open. Pressing **Tab** moves through its buttons and fields, and focus returns to the control that opened it when the dialog closes.
+Focus stays inside the dialog while it's open. Press **Tab** to move through its buttons and fields. When the dialog closes, focus returns to the control that opened it.
 
 ## Alert dialogs for destructive actions
 
@@ -141,6 +141,7 @@ A select shows your current choice in a field. When you open it, a list of optio
 ## Related
 
 - [Snippet card actions menu](doc:1747b034-ccee-417b-9cc0-ddb942f5226b)
+- [Snippet deletion and recovery](doc:ceecf7fd-f503-4ff7-a0f2-2926e5ea39be)
 - [Settings, import, and export features](doc:93828d7d-aee1-4332-b449-4a96a92ccff0)
 - [Snippet duplication and copy management](doc:3e77129c-351e-4a41-84ca-be2cf914bf88)
 - [Local data storage and persistence](doc:8ac3e7b1-9b83-4aed-9705-427ba72c7c1e)

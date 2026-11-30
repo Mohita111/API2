@@ -7,7 +7,7 @@ The **sidebar** helps you move around your snippet library. Use it to jump betwe
 
 ## Who this is for
 
-This page is for anyone who keeps code snippets in CodeKnit and wants to get around a growing library without scrolling through everything. If you're new to CodeKnit, the sidebar is a good place to start, it shows the main areas of your library at a glance.
+This page is for anyone who keeps code snippets in CodeKnit and wants to get around a growing library without scrolling through everything. If you're new to CodeKnit, the sidebar is a good place to start. It shows the main areas of your library at a glance.
 
 ## What the sidebar lets you do
 
@@ -33,7 +33,7 @@ graph LR
 
 Section filters work as a focus tool. They reduce the visible list and leave your library untouched. When you clear a filter, the full list returns.
 
-Filters work alongside the search feature. Use a filter to set the general area, then search within it to find a specific snippet.
+Filtering is a view-level change only. Your snippets, favorites, and archived items stay exactly where they are, no matter which section or filter you're currently viewing.
 
 ## Working across screen sizes
 
