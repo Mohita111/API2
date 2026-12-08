@@ -19,6 +19,7 @@ interface Props {
   onToggleFavorite: () => void;
   onTogglePinned: () => void;
   onToggleArchived: () => void;
+  onRecordCopy: () => void;
 }
 
 function IconAction({ label, onClick, children, active }: { label: string; onClick: () => void; children: React.ReactNode; active?: boolean }) {
@@ -35,8 +36,8 @@ function IconAction({ label, onClick, children, active }: { label: string; onCli
   );
 }
 
-export function SnippetCard({ snippet: s, layout, onView, onEdit, onDelete, onToggleFavorite, onTogglePinned, onToggleArchived }: Props) {
-  const { copied, copy } = useCopy();
+export function SnippetCard({ snippet: s, layout, onView, onEdit, onDelete, onToggleFavorite, onTogglePinned, onToggleArchived, onRecordCopy }: Props) {
+  const { copied, copy } = useCopy(onRecordCopy);
   const list = layout === "list";
   return (
     <article
