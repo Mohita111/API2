@@ -26,7 +26,7 @@ const TITLES: Record<Section, string> = {
 };
 
 export function AppLayout() {
-  const { snippets, status, error, reload, remove, toggleFavorite, togglePinned, toggleArchived } = useSnippets();
+  const { snippets, status, error, reload, remove, toggleFavorite, togglePinned, toggleArchived, recordCopy } = useSnippets();
   const [section, setSection] = useState<Section>("dashboard");
   const [filters, setFilters] = useState<SnippetFilters>(DEFAULTS);
   const [layout, setLayout] = useState<"grid" | "list">("grid");
@@ -65,6 +65,7 @@ export function AppLayout() {
   const fav = (s: Snippet) => toggleFavorite(s.id).catch((e: Error) => toast.error(e.message));
   const pin = (s: Snippet) => togglePinned(s.id).then(() => toast.success(s.isPinned ? "Snippet unpinned" : "Snippet pinned to top")).catch((e: Error) => toast.error(e.message));
   const archive = (s: Snippet) => toggleArchived(s.id).then(() => toast.success(s.isArchived ? "Snippet restored" : "Snippet archived")).catch((e: Error) => toast.error(e.message));
+  const trackCopy = (s: Snippet) => recordCopy(s.id).catch((e: Error) => toast.error(`Copied, but usage could not be saved: ${e.message}`));
   const confirmDelete = async () => {
     if (!deleting) return;
     try {
@@ -110,7 +111,7 @@ export function AppLayout() {
                   <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Your code, organized.</h1>
                   <p className="mt-1 text-muted-foreground">Save, discover, and reuse your best snippets.</p>
                 </div>
-                {status === "ready" && <StatsCards snippets={snippets} />}
+                {status === "ready" && <StatsCards snippets={snippets.filter((s) => !s.isArchived)} />}
               </section>
             )}
 
@@ -147,7 +148,7 @@ export function AppLayout() {
                       key={s.id} snippet={s} layout={layout}
                       onView={() => setViewingId(s.id)} onEdit={() => openEdit(s)}
                       onDelete={() => setDeleting(s)} onToggleFavorite={() => fav(s)}
-                      onTogglePinned={() => pin(s)} onToggleArchived={() => archive(s)}
+                      onTogglePinned={() => pin(s)} onToggleArchived={() => archive(s)} onRecordCopy={() => trackCopy(s)}
                     />
                   ))}
                 </div>
@@ -161,6 +162,7 @@ export function AppLayout() {
           onEdit={() => viewing && openEdit(viewing)}
           onDelete={() => viewing && setDeleting(viewing)}
           onToggleFavorite={() => viewing && fav(viewing)}
+          onRecordCopy={() => viewing && trackCopy(viewing)}
         />
         <SnippetFormModal open={formOpen} onOpenChange={setFormOpen} editing={editing} categories={categories.map((c) => c.name)} />
         <ConfirmDeleteDialog open={!!deleting} title={deleting?.title} onOpenChange={(o) => !o && setDeleting(null)} onConfirm={confirmDelete} />
