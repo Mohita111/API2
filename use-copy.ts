@@ -1,20 +1,18 @@
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 
-export function useCopy() {
+export function useCopy(onCopied?: () => void) {
   const [copied, setCopied] = useState(false);
-  const copy = useCallback(async (text: string): Promise<boolean> => {
+  const copy = useCallback(async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      onCopied?.();
       setCopied(true);
       toast.success("Copied!");
       setTimeout(() => setCopied(false), 1500);
-      return true;
     } catch {
-      toast.error("Couldn't copy — your browser blocked clipboard access.");
-      return false;
+      toast.error("Couldn't copy â€” your browser blocked clipboard access.");
     }
-  }, []);
+  }, [onCopied]);
   return { copied, copy };
 }
-
