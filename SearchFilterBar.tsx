@@ -51,6 +51,7 @@ export function SearchFilterBar({ filters, onChange, categories, tags, layout, o
             <SelectItem value="recent">Recently Added</SelectItem>
             <SelectItem value="oldest">Oldest First</SelectItem>
             <SelectItem value="az">A–Z</SelectItem>
+            <SelectItem value="most-used">Most Used</SelectItem>
           </SelectContent>
         </Select>
         {hasActive && (
