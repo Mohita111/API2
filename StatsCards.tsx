@@ -1,4 +1,4 @@
-import { Code2, Languages, Star } from "lucide-react";
+import { Code2, Languages, Star, Copy } from "lucide-react";
 import type { Snippet } from "@/lib/snippets/types";
 
 export function StatsCards({ snippets }: { snippets: Snippet[] }) {
@@ -7,9 +7,10 @@ export function StatsCards({ snippets }: { snippets: Snippet[] }) {
     { label: "Total snippets", value: snippets.length, icon: Code2, hint: "in your library" },
     { label: "Favorites", value: snippets.filter((s) => s.isFavorite).length, icon: Star, hint: "starred for quick access" },
     { label: "Languages", value: langs.size, icon: Languages, hint: [...langs].join(", ") || "none yet" },
+    { label: "Code copies", value: snippets.reduce((sum, s) => sum + (s.usageCount ?? 0), 0), icon: Copy, hint: "total snippet copies" },
   ];
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {items.map(({ label, value, icon: Icon, hint }) => (
         <div key={label} className="rounded-xl border bg-card p-4 shadow-card">
           <div className="flex items-center justify-between text-sm text-muted-foreground">
