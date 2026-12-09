@@ -399,13 +399,13 @@ The `onClear` handler also switches the section to `"all"`.
 
 To add a new section to the shell, update both `AppSidebar.tsx` and `AppLayout.tsx`.
 
-1. Extend the `Section` union in `AppSidebar.tsx`:
+1.Extend the `Section` union in `AppSidebar.tsx`:
 
    ```ts
    export type Section = "dashboard" | "all" | "favorites" | "recent" | "archived" | "pinned";
    ```
 
-2. Add a `nav` entry with an icon and an optional badge count:
+2.Add a `nav` entry with an icon and an optional badge count:
 
    ```ts
    { id: "pinned" as const, label: "Pinned", icon: Pin, count: p.counts.pinned },
@@ -413,7 +413,7 @@ To add a new section to the shell, update both `AppSidebar.tsx` and `AppLayout.t
 
    If the new entry uses a count, extend the `Props` interface and the `counts` object passed from `AppLayout`.
 
-3. Add a title in `AppLayout.tsx`:
+3.Add a title in `AppLayout.tsx`:
 
    ```ts
    const TITLES: Record<Section, string> = {
@@ -426,7 +426,7 @@ To add a new section to the shell, update both `AppSidebar.tsx` and `AppLayout.t
    };
    ```
 
-4. Update the visibility computation in `AppLayout.tsx` if the section changes filtering behavior. The current pattern extends the filter object with section-specific booleans:
+4.Update the visibility computation in `AppLayout.tsx` if the section changes filtering behavior. The current pattern extends the filter object with section-specific booleans:
 
    ```ts
    const f = {
@@ -438,13 +438,13 @@ To add a new section to the shell, update both `AppSidebar.tsx` and `AppLayout.t
    };
    ```
 
-5. If the section is filtered by default, include it in the `EmptyState` `filtered` condition:
+5.If the section is filtered by default, include it in the `EmptyState` `filtered` condition:
 
    ```tsx
    <EmptyState filtered={hasActive || section === "favorites" || section === "pinned"} ... />
    ```
 
-6. Ensure `filterSnippets` in `@/lib/snippets/filter` understands any new override field before the section behaves correctly.
+6.Ensure `filterSnippets` in `@/lib/snippets/filter` understands any new override field before the section behaves correctly.
 
 ## Change dialog wiring
 
@@ -475,5 +475,5 @@ Keep the same convention: dialogs receive ``open` and `onOpenChange` props, whil
 
 ## Related
 
-- [Project Tour for New Contributors](doc:26fd6888-1509-4e68-b2d1-25a1c77bf41f) for where the shell sits in the broader repository layout.
-- [System Architecture Overview](doc:448db9c4-210e-4e7e-b7fc-25047c8a67f6) for the layered architecture that `AppLayout` orchestrates.
+- [Project Tour for New Contributors](./project-tour-for-new-contributors.md) for where the shell sits in the broader repository layout.
+- [System Architecture Overview](./system-architecture-overview.md) for the layered architecture that `AppLayout` orchestrates.
