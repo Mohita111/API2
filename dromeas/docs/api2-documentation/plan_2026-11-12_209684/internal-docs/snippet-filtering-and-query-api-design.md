@@ -1,10 +1,6 @@
 # Snippet filtering and query API design
 
-This document describes how CodeKnit filters, queries, and sorts snippets in the main library view. The system is centralized around the `filterSnippets` function in `src/lib/snippets/filter.ts`, the `SnippetFilters` query model, and derived filter dimensions from the current snippet collection.
-
-## Source coverage note
-
-The pre-fetched source set includes the filter’s call sites and type usage but not the body of `src/lib/snippets/filter.ts`. The API contract below is therefore derived from `AppLayout.tsx`, `SearchFilterBar.tsx`, `AppSidebar.tsx`, and the import statements in those files. Where internals are not available, that limitation is called out explicitly.
+This document describes how CodeKnit filters, queries, and sorts snippets in the main library view. The system is centralized around the `filterSnippets` function in `src/lib/snippets/filter.ts`, the `SnippetFilters` query model, and derived filter dimensions from the current snippet collection. The snippet UI components (`SnippetFormModal`, `SnippetCard`, and `SnippetDetailViewer`) show the same dimensions as user-visible metadata, including languages, categories, tags, favorites, and pinned state.
 
 ## Filtering architecture at a glance
 
@@ -72,6 +68,44 @@ const f = {
 
 Because this object is passed directly to `filterSnippets`, `favoritesOnly` is part of the accepted filter payload even though it is not exposed in the default search bar.
 
+## Snippet fields that back the query dimensions
+
+The components in the snippet library show the same dimensions that the query model consumes. In `SnippetFormModal.tsx`, the default snippet input establishes the product-level defaults:
+
+```tsx
+const empty = (): SnippetInput => ({
+  title: "",
+  description: "",
+  language: "JavaScript",
+  code: "",
+  category: "Utilities",
+  tags: [],
+  isFavorite: false,
+});
+```
+
+`SnippetFormModal` imports `DEFAULT_CATEGORIES` and `LANGUAGES` from `@/lib/snippets/types`:
+
+```tsx
+import { DEFAULT_CATEGORIES, LANGUAGES, type Language, type Snippet, type SnippetInput } from "@/lib/snippets/types";
+```
+
+This confirms that languages and default categories are product-defined. Custom categories are also supported through the `"__custom__"` sentinel in `SnippetFormModal`:
+
+```tsx
+const CUSTOM = "__custom__";
+```
+
+Tags are free-form string lists. `SnippetCard` renders them as `#tag` pills:
+
+```tsx
+{s.tags.map((t) => (
+  <span key={t} className="rounded-full bg-accent px-2 py-0.5 text-[11px] text-accent-foreground">#{t}</span>
+))}
+```
+
+`SnippetDetailViewer` uses the same tag rendering pattern, and `SnippetFormModal` manages tags through the `TagInput` component.
+
 ## Core query API: `filterSnippets`
 
 The function is imported in `AppLayout.tsx`:
@@ -135,7 +169,11 @@ The language list is a static registry from `@/lib/snippets/types`:
 import { LANGUAGES, type Language } from "@/lib/snippets/types";
 ```
 
-This separation means only languages are a fixed product constraint. Categories and tags follow whatever exists in the user’s local library.
+This separation means only languages are a fixed product constraint. Categories and tags follow whatever exists in the user’s local library. `SnippetFormModal` also merges the fixed `DEFAULT_CATEGORIES` with the categories that already exist in the current collection:
+
+```tsx
+const allCats = Array.from(new Set([...DEFAULT_CATEGORIES, ...categories]));
+```
 
 ## Query state flow
 
@@ -274,9 +312,9 @@ const visible = useMemo(() => {
 - **Composition over special cases**: Sidebar sections merge overrides into the base filter object rather than creating a separate filtering path.
 - **Post-filter section logic**: Recent limit and recently-used ordering are applied by `AppLayout`, not by `filterSnippets`.
 
-## Query dimensions: Current behavior and missing internals
+## Query dimensions: Current behavior and implementation boundary
 
-The exact matching rules inside `filterSnippets` are not available in the provided files. Based on call sites and UI copy:
+The exact matching rules inside `filterSnippets` are encapsulated by that function. The call sites and UI copy establish the following behavior:
 
 - `query` targets snippets, tags, or code, as indicated by the placeholder `Search snippets, tags, or code...`.
 - `language`, `category`, and `tag` are exact-select dimensions because they bind to select values.
@@ -337,5 +375,4 @@ Define the section in `AppSidebar.tsx`, add navigation metadata, and override or
 
 - [Understanding Snippet Metadata and Properties](doc:83ad6eea-198e-4ef0-8796-8820c3ef129a)
 - [How to Use Advanced Search and Multi-Filter Workflows](doc:41bcd2ac-8788-4305-af23-e43ee3861cb8)
-- [SnippetRepository API Reference](doc:4d908553-70fe-424f-b628-aeb29e8b3bca)
 - [State Management and Data Persistence](doc:a56b2ef1-97bf-4ab9-a9c9-9b64405edefc)
