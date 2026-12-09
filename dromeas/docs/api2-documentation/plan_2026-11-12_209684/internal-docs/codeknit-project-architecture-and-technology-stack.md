@@ -12,14 +12,14 @@ The following table summarizes the core technologies, drawn from `package.json`:
 | ---------------------- | -------------------------------------------- | --------------- | -------------------------------------------------------------- |
 | Application framework  | `@tanstack/react-start`                      | 1.168.60        | TanStack Start server-rendered React application shell         |
 | Router                 | `@tanstack/react-router`                     | 1.170.41        | File-based routing for the application                         |
-| UI runtime             | `react`, `react-dom`                         | 19.2.0           | UI component model                                             |
+| UI runtime             | `react`, `react-dom`                         | 19.2.0          | UI component model                                             |
 | Language               | `typescript`                                 | 5.8.3           | Static typing across the codebase                              |
-| Styling                | `tailwindcss` / `@tailwindcss/vite`          | 4.2.1            | Utility-first CSS, integrated through the Vite plugin          |
-| Build tool             | `vite`                                       | 8.1.5           | Dev server and production bundler                               |
+| Styling                | `tailwindcss` / `@tailwindcss/vite`          | 4.2.1           | Utility-first CSS, integrated through the Vite plugin          |
+| Build tool             | `vite`                                       | 8.1.5           | Dev server and production bundler                              |
 | Server runtime         | `nitro`                                      | 3.0.260603-beta | Server runtime bundled by TanStack Start for SSR               |
 | Server state           | `@tanstack/react-query`                      | 5.101.1         | Asynchronous state management                                  |
 | Forms and validation   | `react-hook-form`, `zod`, `@hookform/resolvers` | 7.71.2 / 3.25.76 | Form state and schema validation                              |
-| UI primitives          | Radix UI packages                            | various         | Accessible headless components (dialog, dropdown, tabs.) |
+| UI primitives          | Radix UI packages                            | various         | Accessible headless components (dialog, dropdown, tabs.)       |
 | Icons                  | `lucide-react`                               | 0.575.0         | Icon set                                                        |
 | Testing                | `vitest`, `jsdom`, Testing Library           | 4.1.10 / 20.0.3  | Unit and component testing                                      |
 
@@ -75,7 +75,7 @@ Figure: Snippet data flow through the repository abstraction
 
 ```mermaid
 graph LR
-    UI["UI components<br/>and hooks"] --> Repo["SnippetRepository<br/>("src/lib/snippets/repository.ts")"]
+    UI["UI components<br/>and hooks"] --> Repo["SnippetRepository<br/>src/lib/snippets/repository.ts"]
     Repo --> Local["localStorage<br/>implementation"]
     Future["Future API/database<br/>implementation"] -. swap-in .-> Repo
 ```
@@ -94,7 +94,7 @@ Snippet highlighting is handled by a small, custom tokenizer rather than a third
 
 The project chose to avoid adding Prism or another highlighting dependency. Instead, the tokenizer is a focused regex-based implementation that supports the languages CodeKnit targets, notably SQL and Markdown. This keeps the bundle smaller and the highlighting logic fully controlled by the project.
 
-For a deep dive into the tokenizer design, token types, and supported languages, see [Syntax Highlighting System: In-House Tokenizer Design and Language Support](doc:db2c8782-a2ae-438d-977e-ab175069baec). The persistence layer is covered in detail in [Data Persistence Layer: SnippetRepository Pattern and localStorage Implementation](doc:34778b37-21c0-4087-91f0-c28fecb57477).
+For a deep dive into the tokenizer design, token types, and supported languages, see Syntax Highlighting System: In-House Tokenizer Design and Language Support. The persistence layer is covered in detail in Data Persistence Layer: SnippetRepository Pattern and localStorage Implementation.
 
 ## Build system: Vite, TanStack start, and lovable
 
@@ -136,26 +136,26 @@ graph TD
     Config["vite.config.ts"] --> Lovable["@lovable.dev/vite-tanstack-config"]
     Config --> TanStackOpts["tanstackStart.server.entry = 'server'"]
     Lovable --> Plugins["Injected plugins:<br/>TanStack Start, React,<br/>Tailwind, tsConfigPaths"]
-    Lovable --> NitroBuild["Nitro build-only<br/>(Cloudflare target)"]
+    Lovable --> NitroBuild["Nitro build-only<br/>Cloudflare target"]
     Lovable --> Env["VITE_* env injection"]
     TanStackOpts --> NitroBuild
-    NitroBuild --> SSRWrap["src/server.ts<br/>(SSR error wrapper)"]
+    NitroBuild --> SSRWrap["src/server.ts<br/>SSR error wrapper"]
 ```
 
 ### Available scripts
 
 The `package.json` `scripts` block defines the commands for development, build, linting, formatting, and testing:
 
-| Command                  | Script                              | Purpose                                              |
-| ------------------------ | ----------------------------------- | ---------------------------------------------------- |
-| Start dev server         | `npm run dev`                       | Runs `vite dev`                                      |
-| Production build         | `npm run build`                     | Runs `vite build`                                    |
-| Development build        | `npm run build:dev`                 | Runs `vite build --mode development`                 |
-| Preview production build | `npm run preview`                   | Runs `vite preview`                                  |
-| Lint                     | `npm run lint`                      | Runs `eslint .`                                      |
-| Format                   | `npm run format`                    | Runs `prettier --write .`                            |
-| Run tests once           | `npm run test`                      | Runs `vitest run`                                    |
-| Watch mode for tests     | `npm run test:watch`                | Runs `vitest`                                        |
+| Command                  | Script              | Purpose                                              |
+| ------------------------ | ------------------- | ---------------------------------------------------- |
+| Start dev server         | `npm run dev`       | Runs `vite dev`                                      |
+| Production build         | `npm run build`     | Runs `vite build`                                    |
+| Development build        | `npm run build:dev` | Runs `vite build --mode development`                 |
+| Preview production build | `npm run preview`   | Runs `vite preview`                                  |
+| Lint                     | `npm run lint`      | Runs `eslint .`                                      |
+| Format                   | `npm run format`    | Runs `prettier --write .`                            |
+| Run tests once           | `npm run test`      | Runs `vitest run`                                    |
+| Watch mode for tests     | `npm run test:watch` | Runs `vitest`                                        |
 
 The build system leans on standard Vite commands. TanStack Start, Nitro, and Tailwind are all integrated through Vite plugins rather than standalone CLIs, which is why there are no separate start or Tailwind build scripts.
 
@@ -213,17 +213,17 @@ The source files referenced in `AGENTS.md` and `vite.config.ts` establish a `src
 | --------------------------------- | ------------------------------------------------- |
 | `src/lib/snippets/repository.ts`  | Snippet persistence abstraction (localStorage)    |
 | `src/lib/snippets/highlight.ts`   | In-house regex-based syntax highlighting tokenizer |
-| `src/server.ts`                   | SSR error wrapper, used as the Nitro entry point  |
+| `src/server.ts`                   | SSR error wrapper, used as the Nitro entry point   |
 
-The full component tree, hook structure, and route layout are not documented in the pre-fetched files, so this overview limits file-level claims to these verified paths. The architecture can, however, be inferred at a higher level from the dependency set: routes are managed by TanStack Router, server state by React Query, forms by React Hook Form with Zod validation, and UI composition by React with Radix and Tailwind.
+At a higher level, the dependency set shows the architecture: routes are managed by TanStack Router, server state by React Query, forms by React Hook Form with Zod validation, and UI composition by React with Radix and Tailwind.
 
 Figure: Confirmed CodeKnit module relationships
 
 ```mermaid
 graph TD
-    ServerEntry["src/server.ts<br/>(SSR error wrapper)"] -->|"tanstackStart.server.entry"| Nitro
-    Repo["src/lib/snippets/repository.ts<br/>(SnippetRepository)"] -->|"persists to"| LocalStorage["localStorage"]
-    Tokenizer["src/lib/snippets/highlight.ts<br/>(regex tokenizer)"] -->|"renders"| Snippets["Snippet display"]
+    ServerEntry["src/server.ts<br/>SSR error wrapper"] -->|"tanstackStart.server.entry"| Nitro
+    Repo["src/lib/snippets/repository.ts<br/>SnippetRepository"] -->|"persists to"| LocalStorage["localStorage"]
+    Tokenizer["src/lib/snippets/highlight.ts<br/>regex tokenizer"] -->|"renders"| Snippets["Snippet display"]
     Snippets --> Repo
 ```
 
@@ -248,7 +248,7 @@ To run the project locally:
 3. Run `npm i` to install dependencies.
 4. Run `npm run dev` to start the Vite dev server.
 
-For a product-level introduction and first-run guidance, see [CodeKnit at a Glance](doc:b3df12da-fa68-4b4a-b3a7-3e00676bcf75) and [CodeKnit Quick Start Guide](doc:41505f41-83d3-4d30-a339-3621e671d025). The full local environment setup is described in [Setting Up CodeKnit for Local Development](doc:c0ebfbd6-9278-4326-a87a-bde159a8a795) and [Setting Up CodeKnit Development Environment](doc:4250b87f-66ca-457d-9f4c-995cbfb65108).
+For a product-level introduction and first-run guidance, see CodeKnit at a Glance and CodeKnit Quick Start Guide. The full local environment setup is described in Setting Up CodeKnit for Local Development and Setting Up CodeKnit Development Environment.
 
 ## Testing and quality tooling
 
@@ -260,11 +260,11 @@ Testing is built on **Vitest** with a `jsdom` environment, supported by Testing 
 
 Code quality is enforced through **ESLint** (`eslint` at `9.32.0`, plus the TypeScript ESLint, React Hooks, and React Refresh plugins) and **Prettier** (`prettier` at `3.7.3`). The `lint` script runs `eslint .`, and `format` runs `prettier --write .` across the project.
 
-For test strategies and examples, see [Unit Testing Strategy: Vitest, jsdom, and Test Examples](doc:79ef8d7b-27d7-41ff-b361-9721a150f157). For code style guidance, see [Contributing to CodeKnit: Code Standards and GitHub Workflow](doc:8ec33934-0dfd-429e-88a1-89fbed259d51) and [Contributing Guide for CodeKnit](doc:54c5e42e-e273-4dda-b615-36127efe39d4).
+For test strategies and examples, see Unit Testing Strategy: Vitest, jsdom, and Test Examples. For code style guidance, see Contributing to CodeKnit: Code Standards and GitHub Workflow and Contributing Guide for CodeKnit.
 
 ## Troubleshooting
 
-Startup and build issues are covered in [Troubleshooting and Debugging](doc:1b203822-fd22-4fd1-ba44-1c369f176899). Common concerns specific to the architecture:
+Startup and build issues are covered in Troubleshooting and Debugging. Common concerns specific to the architecture:
 
 - **Duplicate plugin errors**: If you add a plugin such as Tailwind, TanStack Start, React, Nitro, or `vite-tsconfig-paths` manually to `vite.config.ts`, it will conflict with the Lovable-injected plugins. Keep custom configuration limited to the `defineConfig` options as shown in the existing `vite.config.ts`.
 - **Rolldown version mismatch**: The `rolldown` override pins a specific compatible version. If you add a dependency that pulls in a different rolldown version, check `npm ls rolldown` to confirm the override is still effective.

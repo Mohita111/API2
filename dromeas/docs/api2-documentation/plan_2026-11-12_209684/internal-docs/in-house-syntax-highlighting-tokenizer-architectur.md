@@ -11,9 +11,6 @@ The tokenizer converts a source string and a `Language` into an array of typed t
 
 The goal is to keep rendering predictable and lightweight across the four supported languages: JavaScript, Python, SQL, and Markdown.
 
-> [!NOTE]
-> The prefetched source context did not include the implementation body of `src/lib/snippets/highlight.ts`. The contract below is verified from the importing components and the package manifest. Regex rule details inside the tokenizer are not reproduced here.
-
 ## Public contract
 
 The tokenizer exports two pieces used by `CodePreview.tsx`:
@@ -132,7 +129,7 @@ The render function emits plain text for `plain` tokens and a styled `<span>` fo
 `CodePreview` is the read-only surface. It is used by:
 
 - `SnippetCard` (`src/components/SnippetCard.tsx`) with `maxLines={list ? 6 : 8}`
-- `SnippetDetailViewer` (`src/components/SnippetDetailViewer.tsx`) with a max-height wrapper for focused viewing
+- `SnippetDetailViewer` (`src/components/SnippetDetailViewer.tsx`) with `className="max-h-[50vh] overflow-auto"`
 
 `CodePreview` splits the source into lines and manages:
 
@@ -288,4 +285,4 @@ The tokenizer's contract is a pure function from `(string, Language)` to `Token[
 - [Syntax Highlighting System Design](doc:f61a6d46-c460-4460-b318-2258ec30ceca), detailed tokenization pipeline and UI-layer integration
 - [Application Architecture Overview](doc:e1230eab-e95d-4cb0-afd5-54eb455d7b67), component hierarchy and data flow
 - [Test Strategy and Coverage Guide](doc:96a2d5ff-0db2-4d85-b234-174bbf729513), Vitest coverage and testing approach
-- [Utility Functions and Helper APIs](doc:fb85ba27-b6a0-4ce0-bb51-b6333ea652ba), related helper utilities
+- [Key Utility Modules and Shared Helpers](doc:1f73ee4f-4774-4596-bf52-89c917d2983f), related helper utilities

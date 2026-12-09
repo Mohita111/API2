@@ -38,7 +38,7 @@ The stack is defined in `package.json`. Production dependencies include:
 | Charts | `recharts` | `^2.15.4` |
 | Toasts | `sonner` | `^2.0.7` |
 
-The project is an ES module (`"type": "module"`), declares `"sideEffects": false`, and uses Vite 8 with the Lovable TanStack Start configuration package. TypeScript `^5.8.3` and the `rolldown` override pinned to `1.2.1` are declared in `devDependencies` and `overrides`, respectively. Nitro generates the server bundle.
+The project is an ES module (`"type": "module"`), declares `"sideEffects": false`, and uses Vite 8 with the Lovable TanStack Start configuration package. TypeScript `^5.8.3` is in `devDependencies`, and the `rolldown` override is pinned to `1.2.1` in `overrides`. Nitro generates the server bundle.
 
 ## Build system and tooling
 
@@ -137,7 +137,7 @@ All mutations go through handler functions in `AppLayout`. The handlers update R
 
 All persistence goes through a `SnippetRepository` abstraction. The application ships with a `localStorage` implementation, meaning all snippets stay in the user's browser. This makes CodeKnit a zero-backend application: no server stores snippet data.
 
-The abstraction boundary is the crucial architectural decision. UI components call repository methods such as create, read, update, and delete without knowing whether the data is in `localStorage` or behind a network API. To swap implementations, you provide a new repository that satisfies the same interface. The storage details and user-facing persistence behavior are covered in [Local Data Storage and Persistence](doc:8ac3e7b1-9b83-4aed-9705-427ba72c7c1e) and [Data Persistence Layer: SnippetRepository Pattern and localStorage Implementation](doc:34778b37-21c0-4087-91f0-c28fecb57477).
+The abstraction boundary is the crucial architectural decision. UI components call repository methods such as create, read, update, and delete without knowing whether the data is in `localStorage` or behind a network API. To swap implementations, you provide a new repository that satisfies the same interface. The persistence mechanics and state flow are covered in [State Management and Data Persistence](doc:a56b2ef1-97bf-4ab9-a9c9-9b64405edefc) and [Data Persistence Layer: SnippetRepository Pattern and localStorage Implementation](doc:34778b37-21c0-4087-91f0-c28fecb57477).
 
 ## Data flow
 
@@ -184,16 +184,18 @@ Dev dependencies verify these choices:
 - `@testing-library/jest-dom` `^6.6.0`
 - `jsdom` `^20.0.3`
 
-The test runner is wired through the `test` and `test:watch` npm scripts. Because the default repository is synchronous and browser-based, component tests can run in jsdom without a server. Testing patterns and example tests are on [Unit Testing Strategy: Vitest, jsdom, and Test Examples](doc:79ef8d7b-27d7-41ff-b361-9721a150f157).
+The test runner is wired through the `test` and `test:watch` npm scripts. Because the default repository is synchronous and browser-based, component tests can run in jsdom without a server.
 
 ## Code quality and contribution standards
 
 Linting uses ESLint 9 with TypeScript support via `typescript-eslint` and React-specific rules via `eslint-plugin-react-hooks` and `eslint-plugin-react-refresh`. Formatting uses Prettier, wired with `eslint-plugin-prettier` and `eslint-config-prettier` to avoid rule conflicts.
 
-The `npm run lint` script runs `eslint .`, and `npm run format` runs `prettier --write .` across the repository. Contribution workflows, branch conventions, and commit message standards are on [Contributing to CodeKnit: Code Standards and GitHub Workflow](doc:8ec33934-0dfd-429e-88a1-89fbed259d51).
+The `npm run lint` script runs `eslint .`, and `npm run format` runs `prettier --write .` across the repository. Contribution workflows, branch conventions, and commit message standards are on [Contributing Guidelines: Code Style, Pull Request, and Review Guidelines](doc:670dbb7b-1d60-41aa-a474-dc3e1aeb2045).
 
 ## Where to go next
 
-- [Setting Up CodeKnit for Local Development](doc:c0ebfbd6-9278-4326-a87a-bde159a8a795), clone the repository, install dependencies, and run the dev server
 - [AppLayout Component: Main Application State and CRUD Operations](doc:31e17a28-3f9f-40e4-9d13-8cebe8e9836b), detailed look at the main stateful component
 - [Data Persistence Layer: SnippetRepository Pattern and localStorage Implementation](doc:34778b37-21c0-4087-91f0-c28fecb57477), how the storage abstraction works and how to implement a new backend
+- [Application Architecture Overview](doc:e1230eab-e95d-4cb0-afd5-54eb455d7b67), broader architectural patterns and design decisions
+- [Key Components and Internal State Management](doc:8030ff21-aca4-4f0a-b54a-368c3936c122), how the main components interact through React state and hooks
+- [Contributing Guidelines: Code Style, Pull Request, and Review Guidelines](doc:670dbb7b-1d60-41aa-a474-dc3e1aeb2045), standards for contributing to the codebase
